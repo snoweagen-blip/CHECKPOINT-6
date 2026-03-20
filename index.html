@@ -1,0 +1,131 @@
+ALGORITHME SommeElementsDistincts
+VAR
+    ensemble1 : TABLEAU DE ENTIERS
+    ensemble2 : TABLEAU DE ENTIERS
+    taille1, taille2, i, j, somme : ENTIER
+    est_present : BOOLEEN
+
+DEBUT
+    // Initialisation (en supposant que les tableaux et tailles sont déjà définis/lus)
+    somme <- 0
+    
+    // 1. Comparer chaque élément de ensemble1 avec ensemble2
+    POUR i DE 0 A taille1 - 1 FAIRE
+        est_present <- FAUX
+        POUR j DE 0 A taille2 - 1 FAIRE
+            SI ensemble1[i] = ensemble2[j] ALORS
+                est_present <- VRAI
+                // Si on le trouve, inutile de continuer à chercher
+                SORTIR DE LA BOUCLE 
+            FIN SI
+        FIN POUR
+        
+        SI est_present = FAUX ALORS
+            somme <- somme + ensemble1[i]
+        FIN SI
+    FIN POUR
+    
+    // 2. Faire l'inverse : comparer chaque élément de ensemble2 avec ensemble1
+    POUR i DE 0 A taille2 - 1 FAIRE
+        est_present <- FAUX
+        POUR j DE 0 A taille1 - 1 FAIRE
+            SI ensemble2[i] = ensemble1[j] ALORS
+                est_present <- VRAI
+                SORTIR DE LA BOUCLE
+            FIN SI
+        FIN POUR
+        
+        SI est_present = FAUX ALORS
+            somme <- somme + ensemble2[i]
+        FIN SI
+    FIN POUR
+    
+    AFFICHER "La somme des éléments distincts est : ", somme
+FIN
+
+
+// Définition de la procédure avec passage par valeur (v1, v2, taille) 
+// et passage par référence (VAR ps)
+PROCEDURE dot_product(v1: TABLEAU DE REELS, v2: TABLEAU DE REELS, taille: ENTIER, VAR ps: REEL)
+VAR
+    i : ENTIER
+DEBUT
+    ps <- 0
+    POUR i DE 0 A taille - 1 FAIRE
+        ps <- ps + (v1[i] * v2[i])
+    FIN POUR
+FIN PROCEDURE
+
+ALGORITHME TesterOrthogonalite_Procedure
+VAR
+    vecteur1, vecteur2 : TABLEAU DE REELS
+    n, taille, i, j : ENTIER
+    produit_scalaire : REEL
+DEBUT
+    AFFICHER "Combien de couples de vecteurs voulez-vous tester ?"
+    LIRE n
+    AFFICHER "Quelle est la taille des vecteurs ?"
+    LIRE taille
+    
+    // Boucle principale pour les n couples
+    POUR i DE 1 A n FAIRE
+        AFFICHER "Saisie du couple de vecteurs numéro ", i
+        
+        // Boucle imbriquée pour remplir les vecteurs
+        POUR j DE 0 A taille - 1 FAIRE
+            AFFICHER "Entrez l'élément ", j, " du vecteur 1 :"
+            LIRE vecteur1[j]
+            AFFICHER "Entrez l'élément ", j, " du vecteur 2 :"
+            LIRE vecteur2[j]
+        FIN POUR
+        
+        // Appel de la procédure
+        dot_product(vecteur1, vecteur2, taille, produit_scalaire)
+        
+        // Vérification de l'orthogonalité
+        SI produit_scalaire = 0 ALORS
+            AFFICHER "Les vecteurs sont orthogonaux."
+        SINON
+            AFFICHER "Les vecteurs ne sont pas orthogonaux (produit scalaire = ", produit_scalaire, ")."
+        FIN SI
+    FIN POUR
+FIN
+
+// Définition de la fonction (retourne un REEL)
+FONCTION dot_product_func(v1: TABLEAU DE REELS, v2: TABLEAU DE REELS, taille: ENTIER) : REEL
+VAR
+    i : ENTIER
+    ps : REEL
+DEBUT
+    ps <- 0
+    POUR i DE 0 A taille - 1 FAIRE
+        ps <- ps + (v1[i] * v2[i])
+    FIN POUR
+    RETOURNER ps
+FIN FONCTION
+
+ALGORITHME TesterOrthogonalite_Fonction
+VAR
+    vecteur1, vecteur2 : TABLEAU DE REELS
+    n, taille, i, j : ENTIER
+DEBUT
+    AFFICHER "Combien de couples de vecteurs voulez-vous tester ?"
+    LIRE n
+    AFFICHER "Quelle est la taille des vecteurs ?"
+    LIRE taille
+    
+    POUR i DE 1 A n FAIRE
+        // Saisie (identique à la version précédente)
+        POUR j DE 0 A taille - 1 FAIRE
+            LIRE vecteur1[j]
+            LIRE vecteur2[j]
+        FIN POUR
+        
+        // Appel direct de la fonction dans la condition
+        SI dot_product_func(vecteur1, vecteur2, taille) = 0 ALORS
+            AFFICHER "Les vecteurs sont orthogonaux."
+        SINON
+            AFFICHER "Les vecteurs ne sont pas orthogonaux."
+        FIN SI
+    FIN POUR
+FIN 
